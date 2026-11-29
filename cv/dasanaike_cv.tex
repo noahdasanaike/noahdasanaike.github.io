@@ -1,17 +1,6 @@
-% !TEX program = xelatex
 \documentclass[12pt]{article}
 \usepackage[margin=.85in]{geometry}
-\usepackage{fontspec}
-% Instrument Sans (same font as the website); compile with XeLaTeX
-\setmainfont{InstrumentSans}[
-    Path=fonts/,
-    Extension=.ttf,
-    UprightFont=*-Regular,
-    ItalicFont=*-Italic,
-    BoldFont=*-SemiBold,
-    BoldItalicFont=*-SemiBoldItalic,
-    RawFeature={+ss04;+ss05;+ss07}
-]
+\usepackage{mathptmx}
 \usepackage{chngpage}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{url}
@@ -19,6 +8,7 @@
 \usepackage{hyperref}
 \usepackage{comment}
 \usepackage{enumitem}
+\usepackage{needspace}
 
 \hypersetup{
     colorlinks,
@@ -28,16 +18,11 @@
     urlcolor=Maroon
 }
 
-\newcommand{\cvsection}[1]{\noindent{\bf {\normalsize #1}}\par\nopagebreak\vspace{1.2mm}}
+\renewcommand{\labelitemii}{\tiny$\bullet$}
 
 \thispagestyle{empty}
-
-% bullet-free lists, hanging indent on wrapped lines.
-% entries need visible separation now that bullets are gone; sub-lines hug their parent.
-\setlist[itemize,1]{label={},leftmargin=4mm,itemindent=-4mm,labelsep=0pt,
-                    itemsep=1.1mm,topsep=0pt,partopsep=0pt,parsep=0pt}
-\setlist[itemize,2]{label={},leftmargin=8mm,itemindent=-4mm,labelsep=0pt,
-                    itemsep=0.2mm,topsep=0.2mm,partopsep=0pt,parsep=0pt}
+\setlist[itemize,1]{itemsep=0.9mm,topsep=0pt,partopsep=0pt,parsep=0pt}
+\setlist[itemize,2]{itemsep=0pt,topsep=0.3mm,partopsep=0pt,parsep=0pt}
 
 \begin{document}
 
@@ -45,7 +30,7 @@
 
 \begin{center}
 {\bf {\large Noah Dasanaike}}
-\vspace{3mm}
+\vspace{2mm}
 
 Ph.D. Candidate, Carl J. Friedrich Fellow
 
@@ -54,9 +39,10 @@ Department of Government, Harvard University
 \href{mailto:noahdasanaike@g.harvard.edu}{noahdasanaike@g.harvard.edu} — \href{https://noahdasanaike.github.io}{noahdasanaike.github.io}
 \end{center}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Education}
+{\bf {\normalsize Education}}
+\vspace{2mm}
 
 \begin{itemize}
     \item Ph.D., \textit{Political Science}, Harvard University, expected May 2027
@@ -69,53 +55,87 @@ Department of Government, Harvard University
     \end{itemize}
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Working Papers}
+{\bf {\normalsize Employment}}
+\vspace{2mm}
 
 \begin{itemize}
-\item Ethnic Politics Is Class Politics. (JMP)
+    \item Quantitative Research Intern, \textit{Two Sigma}
     \begin{itemize}
-        \item Shortlisted for the 2027 Franklin L. Burdette / Pi Sigma Alpha Award
-    \end{itemize}
-\item Absorbers, Concentrators, and the Urban-Rural Divide. R\&R, \emph{British Journal of Political Science}.
-\item The Urban-Rural Political Divide Is the Exception, Not the Rule. R\&R,
-    \emph{Journal of Politics}.
-    \item Pre-Trained Language Models as Zero-Shot Tools for Social Science Research. R\&R, \emph{Political Analysis}.
-    \item Using Embedding Models to Improve Probabilistic Race Prediction (with Kosuke Imai). R\&R, \emph{Political Analysis}.
+        \item Summer 2025, 2026 (New York); Fall 2025, Spring 2026 (Remote)
+         \end{itemize}
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Publications}
+{\bf {\normalsize Publications}}
+\vspace{2mm}
 
 \begin{itemize}
-    \item Dasanaike, Noah. ``People and Places in the Transmission of Culture: Evidence from German America." \emph{American Journal of Political Science} (2026). Conditionally accepted.
+    \item Dasanaike, Noah. ``People and Places in the Transmission of Culture: Evidence from German America." \emph{American Journal of Political Science} (2026). Conditionally Accepted.
     \item Dasanaike, Noah. ``The Small-Area Global Elections (SAGE) Dataset." \emph{Nature Scientific Data} (2026). \href{https://doi.org/10.1038/s41597-026-07869-x}{https://doi.org/\allowbreak 10.1038/\allowbreak s41597-026-\allowbreak 07869-x}
-    \item Ekiert, Grzegorz, and Noah Dasanaike. ``The Return of Dictatorship." \emph{Journal of Democracy} (2024). \href{https://noahdasanaike.github.io/research/dasanaike_ekiert_2024.pdf}{https://doi.org/\allowbreak 10.1353/\allowbreak jod.2024.\allowbreak a937742}
-    \item Dasanaike, Noah. ``Businessperson Deputies and Party Cohesion: Evidence from the Russian State Duma." \emph{Party Politics} 28, no. 5 (2021): 879-888. \href{https://noahdasanaike.github.io/research/dasanaike_2021_duma.pdf}{https://doi.org/10.1177/13540688211025176}.
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Other Publications}
+{\bf {\normalsize Working Papers}}
+\vspace{2mm}
+
+\begin{itemize}
+    \item Dasanaike, Noah. Ethnic Politics Is Class Politics. (JMP)
+    \begin{itemize}
+        \item {\fontsize{9}{11}\selectfont Shortlisted for the 2027 Franklin L. Burdette / Pi Sigma Alpha Award}
+    \end{itemize}
+    \item Dasanaike, Noah. Absorbers, Concentrators, and the Urban-Rural Divide. R\&R, \emph{British Journal of Political Science}.
+    \item Dasanaike, Noah. The Urban-Rural Political Divide Is the Exception, Not the Rule. R\&R,
+    \emph{Journal of Politics}.
+    \item Dasanaike, Noah. Pre-Trained Language Models as Zero-Shot Tools for Social Science Research. R\&R, \emph{Political Analysis}.
+    \item Dasanaike, Noah, and Kosuke Imai. Using Embedding Models to Improve Probabilistic Race Prediction. R\&R, \emph{Political Analysis}.
+\end{itemize}
+
+\vspace{4mm}
+
+{\bf {\normalsize Other Publications}}
+\vspace{2mm}
 
 \begin{itemize}
     \item Ekiert, Grzegorz, and Noah Dasanaike. ``Autorytarne preferencje wyborców jako przyczyna erozji demokracji." In \emph{Almanach 2025/2026}, 59-90. Warsaw: Concilium Civitas, 2025. \href{https://conciliumcivitas.pl/wp-content/uploads/2025/06/almanach-2025-26_WEB.pdf}{https://conciliumcivitas.pl/almanachy}
+    \item Ekiert, Grzegorz, and Noah Dasanaike. ``The Return of Dictatorship." \emph{Journal of Democracy} (2024). \href{https://noahdasanaike.github.io/research/dasanaike_ekiert_2024.pdf}{https://doi.org/\allowbreak 10.1353/\allowbreak jod.2024.\allowbreak a937742}
     \item Ekiert, Grzegorz, and Noah Dasanaike. ``Powrót dyktatur." \emph{Studia Socjologiczne} 253, no. 2 (2024): 15-35. \href{https://doi.org/10.24425/sts.2024.151009}{https://doi.org/\allowbreak 10.24425/\allowbreak sts.2024.\allowbreak 151009}
+    \item Dasanaike, Noah. ``Businessperson Deputies and Party Cohesion: Evidence from the Russian State Duma." \emph{Party Politics} 28, no. 5 (2021): 879-888. \href{https://noahdasanaike.github.io/research/dasanaike_2021_duma.pdf}{https://doi.org/10.1177/13540688211025176}.
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Patents}
+{\bf {\normalsize Patents}}
+\vspace{2mm}
 
 \begin{itemize}
     \item Dasanaike, Noah, Kosuke Imai, and Ted Enamorado. ``Probabilistic Record Linkage and Entity Resolution Using Pre-Trained Text Embeddings and a Calibrated Mixture Model." U.S. Provisional Patent Application, 2026.
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Major Grants}
+\needspace{6\baselineskip}
+{\bf {\normalsize Teaching Experience}}
+\vspace{2mm}
+
+Harvard University
+\vspace{1.5mm}
+
+\begin{itemize}
+    \item Gov 2020: The Hidden Curriculum (PhD-level, methods), Teaching Fellow for Gary King, 2024, 2025, 2026 (evaluations: 4.86 and 5.00, of 5.00)
+    \item Math Prefresher (PhD-level, methods), Instructor, 2024, 2025
+    \item STAT 186: Causal Inference (undergraduate), Teaching Fellow for Susan Murphy, 2025
+    \item GOV 97: Political Geography (undergraduate), Instructor of Record, 2025 (evaluations: 4.80 and 5.00, of 5.00)
+    \item Gov 50: Data (Undergraduate, methods), Course Assistant for Adeline Lo, 2022
+\end{itemize}
+
+\vspace{4mm}
+
+{\bf {\normalsize Major Grants}}
+\vspace{2mm}
 
 \begin{itemize}
     \item Bloomberg Center for Cities Grant (with Ryan Enos), \$40,000, 2026
@@ -125,10 +145,10 @@ Department of Government, Harvard University
     \item Graduate Prize Fellowship, Harvard University, 2022-24
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\enlargethispage{3\baselineskip}
-\cvsection{Additional Grants and Awards}
+{\bf {\normalsize Grants / Fellowships / Awards}}
+\vspace{2mm}
 
 \begin{itemize}
     \item Mid-Dissertation Grant, Harvard Weatherhead Center for International Affairs, \$4,000, 2025
@@ -140,49 +160,38 @@ Department of Government, Harvard University
     \item Graduate Research Grant, Harvard Center for European Studies, \$3,000 each, 2022, 2023
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Teaching Experience}
-
-\begin{itemize}
-    \item Gov 2020: The Hidden Curriculum (PhD-level, methods), Teaching Fellow for Gary King, 2024, 2025, 2026 (evaluations: 4.86 and 5.00, of 5.00)
-    \item Math Prefresher (PhD-level, methods), Instructor, 2024, 2025
-    \item STAT 186: Causal Inference (undergraduate), Teaching Fellow for Susan Murphy, 2025
-    \item GOV 97: Political Geography (undergraduate), Instructor of Record, 2025 (evaluations: 4.80 and 5.00, of 5.00)
-    \item Gov 50: Data (Undergraduate, methods), Course Assistant for Adeline Lo, 2022
-\end{itemize}
-
-\vspace{2.4mm}
-
-\cvsection{Employment}
+{\bf {\normalsize External Presentations}}
+\vspace{2mm}
 
 \begin{itemize}
-    \item Quantitative Research Intern, \textit{Two Sigma}
-    \begin{itemize}
-        \item Summer 2025, 2026 (New York); Fall 2025, Spring 2026 (Remote)
-    \end{itemize}
+    \item American Political Science Association Annual Meeting, 2025, 2026
+    \item Political Economy of Europe APSA Pre-Conference, 2026
+    \item Midwest Political Science Association Annual Meeting, 2026
+    \item European Political Science Society, 2026
+    \item Society for Political Methodology, 2024, 2026
+    \item International Conference of Europeanists, 2024
+    \item Graduate Workshop on Comparative Historical Research on Europe, 2022, 2023
+    \item American Association of Geographers Annual Meeting, 2023
+    \item Saint Louis Area Methods Meeting, 2021
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{Presentations}
+{\bf {\normalsize Service}}
+\vspace{2mm}
 
-\noindent\hspace*{\parindent}\begin{minipage}{\dimexpr\textwidth-\parindent\relax}
-American Political Science Association (2025, 2026); Political Economy of Europe APSA Pre-Conference (2026); Midwest Political Science Association (2026); European Political Science Society (2026); Society for Political Methodology (2024, 2026); International Conference of Europeanists (2024); Graduate Workshop on Comparative Historical Research on Europe (2022, 2023); American Association of Geographers (2023); Saint Louis Area Methods Meeting (2021)
-\end{minipage}
-
-\vspace{2.4mm}
-
-\cvsection{Service}
-
-\begin{itemize}[noitemsep,nolistsep]
+\begin{itemize}
     \item Referee: American Political Science Review, Journal of Politics, Political Analysis, Nature Scientific Data, Sociological Methods and Research
     \item Harvard Government Department: Concentration Advisor, Graduate Peer Advisor, Senior Thesis Advisor (one Hoopes Prize winner)
 \end{itemize}
 
-\vspace{2.4mm}
+\vspace{4mm}
 
-\cvsection{References}
+\needspace{6\baselineskip}
+{\bf {\normalsize References}}
+\vspace{2mm}
 
 \begin{tabular}{@{}p{0.48\textwidth}@{\hspace{4mm}}p{0.48\textwidth}@{}}
 Ryan Enos (co-chair) & Gary King (co-chair) \\
