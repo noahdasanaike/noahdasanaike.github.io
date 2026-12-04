@@ -282,9 +282,9 @@
     <p class="post-date">March 19, 2026</p>
 
     <div class="post-content">
-      <p>Inferring ethnicity and race from names is a common task in social science research, and researchers typically rely on algorithms such as BISG (Bayesian Improved Surname Geocoding) or dictionary-based classifiers to do so. How well, however, do large language models (LLMs) perform on this task without any task-specific training? To answer this question, I evaluate LLMs on name-based ethnicity inference across four datasets with ground-truth labels.</p>
+      <p>Inferring ethnicity and race from names is a common task in social science research, and researchers typically rely on algorithms such as BISG (Bayesian Improved Surname Geocoding) or dictionary-based classifiers to do so. However, how well do large language models (LLMs) perform on this task without any additional training or prompt engineering? To answer this question, I evaluate LLMs on name-based ethnicity inference across four datasets with ground-truth labels.</p>
 
-      <p>I use a sample of 100 individuals from each dataset. I provide each model with only the name of an individual and prompt it to predict a categorical label. For all predictions, I use structured outputs (JSON schema constraints) in order to ensure valid labels. The metric is macro-averaged accuracy. I compute the accuracy for each label within each dataset, then average across labels (which corrects for class imbalance), and then average across datasets.</p>
+      <p>I use a sample of 100 individuals from each dataset. I provide each model with only the name of an individual and prompt it to predict a categorical label. For all predictions, I use structured outputs (JSON schema constraints) in order to ensure valid labels. The metric is macro-averaged accuracy. I compute the accuracy for each label within each dataset, then average across labels (a step that corrects for class imbalance), and then average across datasets.</p>
 
       <h3>Datasets</h3>
       <ul>
