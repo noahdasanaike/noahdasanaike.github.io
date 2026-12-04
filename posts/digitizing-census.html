@@ -120,15 +120,7 @@
     <p class="post-date">February 5, 2026</p>
 
     <div class="post-content">
-      <p>As part of my dissertation, I scraped and am now digitizing nearly 20 million historical census (and related)
-        images spanning 9 countries, 5 languages (English, French, Spanish, Finnish, Estonian), and 200 years. In total,
-        the process has spanned about 8 months of nearly full-time work, although digitization is still underway. While
-        I can't
-        go into much
-        detail about the project or the data for now (scraped across various websites over six months with 30+ parallel
-        workers and tens
-        of paid accounts), I hope to share a few lesson(s) that I've learned about the digitization process, especially
-        since OCR with VLMs is a hot topic at the moment.</p>
+      <p>As part of my dissertation, I scraped and am now digitizing nearly 20 million historical census (and related) images that span 9 countries, 5 languages (English, French, Spanish, Finnish, and Estonian), and 200 years. In total, the process has required about 8 months of nearly full-time work, although digitization is still underway. While I am unable to go into much detail about the project or the data for now (which I scraped from various websites over six months using more than 30 parallel workers and tens of paid accounts), I hope to share a few lessons that I have learned about the digitization process. These lessons are especially relevant because OCR with vision-language models (VLMs) is currently the subject of considerable attention.</p>
 
       <div class="ocr-example">
         <img src="../pics/FR_1980_33022_304403-00253.jpg" alt="1980 Canadian Federal Census page">
@@ -152,128 +144,33 @@
           311 Whelen, John (M) c/o Chateau Lake Louise, AB TOL 1E0</div>
       </div>
 
-      <p>When it comes to proprietary models, which I use to generate training data for smaller models,
-        Gemini 3 Pro remains the best option, particularly for historical documents, handwritten or multilingual
-        text, and so on.
-        When I first started the project, Gemini 2.5 Pro was state of the art (SOTA), but the difference between the two
-        was considerable enough once 3 was released that I fully regenerated my training data with Gemini 3 Pro. Gemini
-        performs so well at
-        many of the older documents that it was accurately translating text that I couldn't read myself. There was one
-        mid-19th century Canadian census where I was attempting to transcribe the (cramped, handwritten) table cells by
-        hand,
-        but the names appeared
-        nonsensical. Gemini accurately identified the page as a First Nations enumeration and read the text accordingly
-        (I didn't realize it was correct until looking back at the image): names like "leaping water" and "bull buffalo"
-        that I had no prior expectation of encountering.</p>
+      <p>Among proprietary models, which I use to generate training data for smaller models, Gemini 3 Pro remains the best option, particularly for historical documents, handwritten text, and multilingual text. When I first started the project, Gemini 2.5 Pro was the state of the art (SOTA). However, once Gemini 3 Pro was released, the difference in performance between the two models was considerable enough that I fully regenerated my training data with Gemini 3 Pro. Gemini performs so well on many of the older documents that it accurately translated text that I was unable to read myself. In one mid-19th century Canadian census, I attempted to transcribe the cramped, handwritten table cells by hand, but the names appeared nonsensical. Gemini correctly identified the page as a First Nations enumeration and transcribed names such as "leaping water" and "bull buffalo", which I had no prior expectation of encountering. I did not realize that the transcription was correct until I looked back at the image.</p>
 
-      <p>Fine-tuning on many images with less accurate transcriptions performs better than fine-tuning on fewer images
-        with more accurate transcriptions. In an early iteration of the project, I transcribed by hand nearly
-        1,000 images randomly sampled from across all the data sources. This proved especially difficult for cases like
-        Estonia or
-        Finland where the characters weren't even on my keyboard, and I gave up shortly after getting to these
-        countries. Nonetheless, the effort (which took maybe 50 hours) allowed me to confirm this finding after
-        fine-tuning on these hand labels and then manually checking against the inference results from the Gemini (2.5
-        then 3) fine-tuned models.</p>
+      <p>I find that fine-tuning on many images with less accurate transcriptions produces better models than fine-tuning on fewer images with more accurate transcriptions. In an early iteration of the project, I randomly sampled nearly 1,000 images from across all of the data sources and transcribed them by hand. This task proved especially difficult for cases such as Estonia and Finland, where the characters were not even on my keyboard, and I gave up shortly after reaching these countries. Nonetheless, this effort (which took roughly 50 hours) allowed me to confirm the finding. After fine-tuning on these hand labels, I manually compared the inference results to those of the models fine-tuned on transcriptions from Gemini (2.5, then 3).</p>
 
-      <p>I experimented with a single unified model trained on all country-years, then separate models by country, then
-        separate models each across all countries but segmented by time period, and so on. Perhaps surprisingly, the
-        best configuration was to train two separate models separated not by language or time period but by format: one
-        small model (&lt;3B) for the former British colonies (Canada, New Zealand, Australia) the data for which was all
-        structured almost identically, mostly spanning late 19th to early 21st centuries; and one large model (&lt;9B)
-        for all other cases, including the early-to-mid 19th century former British colonies, France, Finland, Estonia,
-        Mexico, Argentina, and so on. The performance difference between small and large models on this latter set was
-        enormous.</p>
+      <p>I experimented with a single unified model trained on all country-years, then with separate models for each country, then with separate models that each covered all countries but were segmented by time period, among other configurations. Perhaps surprisingly, dividing the data by document format produced better results than dividing it by language or by time period. The best configuration was to train two separate models. The first is a small model (&lt;3B) for the former British colonies (Canada, New Zealand, and Australia), the data for which are all structured almost identically and mostly span the late 19th to early 21st centuries. The second is a large model (&lt;9B) for all other cases, including the early-to-mid 19th century former British colonies, France, Finland, Estonia, Mexico, and Argentina, among others. The difference in performance between the small and large models on this latter set was very large.</p>
 
-      <p>Image resolution matters a lot, much more than the attention paid to it would suggest. So does
-        inference parameter optimization: image resizing prior to making any calls, maximum model and output tokens
-        (including image tokens), and repetition penalty (especially for very high resolution images), among others. For
-        context, all
-        of
-        my base images are around 4000x3000 resolution. I consistently observed differences of about 0.10 in validation performance during grid search before deployment. Models fine-tuned on
-        the highest resolution images always converged better than resized versions, but this was not always the case at
-        inference time.</p>
+      <p>Image resolution matters considerably more than the attention paid to it would suggest. The same is true of the optimization of inference parameters, such as image resizing prior to making any calls, the maximum number of model and output tokens (including image tokens), and the repetition penalty (especially for very high resolution images). For context, all of my base images have a resolution of around 4000x3000. During grid search before deployment, I consistently observed differences of about 0.10 in validation performance between parameter settings. Models fine-tuned on the highest resolution images always converged better than those fine-tuned on resized versions, although the highest resolution did not always produce the best results at inference time.</p>
 
-      <p>Once you find a strong model for your use case, stick with it, and try to ignore more recent model releases.
-        This might seem like poor advice. For the small model, I found the best fine-tuning performance with dots.ocr
-        after simultaneously training on that, PaddleOCR-VL, DeepSeek-OCR, MinerU, LightOnOCR-1B, and hunyuanocr. Over
-        the months following, successive OCR models were released that each claimed SOTA on existing and novel
-        benchmarks:
-        PaddleOCR-VL-1.5,
-        DeepSeek-OCR2, MinerU2.5, LightOnOCR-2-1B, and GLM-OCR, to name but a few. Each would outperform dots.ocr on,
-        say,
-        OmniDocBench 1.5. While inference ran (still runs?) in the background, I would fine-tune each of these models on my training labels, and they would all turn out to be a waste of time: poor fine-tuning convergence, Chinese
-        characters randomly inserted into output, constraints on image resolution (static or dynamic tiling). This was
-        the same with the large model cases: early tests obtained the strongest performance with OlmOCR 2, but I also
-        experimented with other large models (Chandra, Infinity-Parser) and all the aforementioned small models as they
-        were released. A key takeaway here should be that many of the OCR benchmarks are practically useless for
-        discriminating between top models, and you absolutely must experiment with your own images, either with formal
-        validation or manually verifying outputs.</p>
+      <p>Although it might seem like poor advice, once you find a strong model for your use case, continue to use it and try to ignore more recent model releases. For the small model, I obtained the best fine-tuning performance with dots.ocr, after fine-tuning it alongside PaddleOCR-VL, DeepSeek-OCR, MinerU, LightOnOCR-1B, and hunyuanocr. In the months that followed, successive OCR models were released that each claimed SOTA on existing and novel benchmarks, such as PaddleOCR-VL-1.5, DeepSeek-OCR2, MinerU2.5, LightOnOCR-2-1B, and GLM-OCR. Each of these models outperformed dots.ocr on benchmarks such as OmniDocBench 1.5. While inference ran (and still runs) in the background, I fine-tuned each of these models on my training labels. Each attempt turned out to be a waste of time, because of poor fine-tuning convergence, Chinese characters randomly inserted into the output, or constraints on image resolution (static or dynamic tiling).</p>
 
-      <p>Unsurprisingly, the most painful parts of the digitization process have been (1) compute and (2) storage. I have access to GPUs on the Harvard FASRC (research cluster), but the cluster uses Slurm for
-        job scheduling and GPU jobs strongly affect fair-share priority. Nothing was worse than submitting a batch
-        job to fine-tune a new model and having the job instantly fail because of a quirk in the script. I also
-        experimented with on-demand instances (used Runpod), but the cost far exceeds affordability for processing at
-        scale, and with Cloud
-        TPUs, which I was able to secure a one-month research trial for and thereafter believed I could zerg rush all 20
-        million
-        images. That dream was crushed as soon as I attempted to run ms-swift with a vLLM TPU backend, or fine-tune a
-        model from scratch on the TPUs with PyTorch/XLA or MaxText. At the moment,
-        I'm running the fine-tuned large (OlmOCR 2) model on 24 H100 GPUs each with 2 concurrent requests (with a
-        separate process to handle the division of new images effectively). The fine-tuned small model (dots.ocr) is
-        running on 12 H100 GPUs each with 28 concurrent requests. These were, of course, also tuned to maximize
-        efficiency. As you can imagine, my Slurm fair-share is approximately 0, and queuing up even a single GPU job can
-        take days at this point (the maximum GPU job run time is 3 days on the FASRC). It may very well be the case that
-        the data will not be digitized for another year, at this rate.</p>
+      <p>The same was true of the large model. In early tests, I obtained the strongest performance with OlmOCR 2, although I also experimented with other large models (Chandra and Infinity-Parser), as well as with all of the aforementioned small models as they were released. The key lesson is that many OCR benchmarks are practically useless for discriminating between top models. You must therefore experiment with your own images, either through formal validation or by manually verifying the outputs.</p>
 
-      <p>The raw images are stored on a 20TB HDD on my local machine, and I have a "smart" bash script that only uploads
-        images with neither (1) outputs on the cluster waiting to be transformed locally or (2) outputs already
-        transferred locally. This is necessary firstly because the images must be stored in scratch space that is
-        regularly wiped, and secondly because even with parallel workers my upload capacity with rsync can only handle
-        so much. The stock movement of SanDisk and Western Digital does not surprise me (see above point about image
-        resolution).</p>
+      <p>Unsurprisingly, the most painful parts of the digitization process have been (1) compute and (2) storage. I have access to GPUs on the Harvard FASRC research cluster. However, the cluster uses Slurm for job scheduling, and GPU jobs strongly reduce fair-share priority. Nothing was worse than submitting a batch job to fine-tune a new model and having the job fail instantly because of a quirk in the script. I also experimented with on-demand instances (using Runpod), but the cost of processing at scale far exceeds what I can afford. I then secured a one-month research trial for Cloud TPUs, after which I believed that I could quickly process all 20 million images. This expectation proved unrealistic as soon as I attempted to run ms-swift with a vLLM TPU backend, or to fine-tune a model from scratch on the TPUs using PyTorch/XLA or MaxText.</p>
 
-      <p>You almost certainly need post-processing, perhaps even more so than with traditional OCR methods, even if you
-        are running zero-shot inference with a proprietary model
-        and a cleaner use case than mine. I ended up with a two-stage solution where I first classify all markdown
-        outputs into one of three categories: fully valid, partially degenerate (e.g., repetition at the end), or fully
-        degenerate (no valid output whatsoever). This is done with simple regex and thresholds that were calibrated
-        by Claude. All of the fully degenerate results that I spot checked were because of the images themselves (e.g.,
-        blank or fully destroyed pages). These are deleted upon syncing locally. The partially degenerate results are
-        corrected via truncation and deduplication. This runs very quickly (the 1 million markdowns that I've generated
-        so far were processed in less than 20 minutes).</p>
+      <p>At the moment, I am running the fine-tuned large model (OlmOCR 2) on 24 H100 GPUs, each with 2 concurrent requests (with a separate process to handle the division of new images effectively). I am running the fine-tuned small model (dots.ocr) on 12 H100 GPUs, each with 28 concurrent requests. I also tuned these settings in order to maximize efficiency. As a result, my Slurm fair-share is approximately 0, and queuing up even a single GPU job can take days at this point (the maximum run time for a GPU job on the FASRC is 3 days). At this rate, it may well be another year before the data are digitized.</p>
 
-      <p>The second post-processing stage involves a fair amount of experimentation: formatting these "cleaned"
-        markdown files
-        into tables for downstream analysis. I randomly sampled several thousand markdown files and had Gemini 3 Flash
-        with
-        minimal reasoning return the text in tabular format according to several columns that I predefined.
-        After testing out different chunk sizes, I split the input and output files into just several lines each (each
-        row being a person and their metadata) and fine-tuned small Qwen3 models (0.6B, 1.7B, 4B). This served the
-        purpose of identifying
-        systematic bias in the post-processing; i.e., I expected 19th century Estonia outputs to look different from
-        those of 21st century New Zealand. As expected, the older and more diverse documents had worse results in
-        conversion from raw output to cleaned tabular format. To redress this, I generated synthetic input-output pairs
-        oversampling the poor performers.</p>
+      <p>I store the raw images on a 20TB HDD on my local machine. A bash script uploads only those images that have neither (1) outputs on the cluster waiting to be transformed locally nor (2) outputs already transferred locally. This selective upload is necessary, first, because the images must be stored in scratch space on the cluster that is regularly wiped, and second, because even with parallel workers, my upload capacity with rsync is limited. Given the importance of image resolution (see above), the stock movement of SanDisk and Western Digital does not surprise me.</p>
 
-      <p>However, given that more than ten million markdown files will need to be processed locally, I didn't expect to
-        use the small-parameter Qwen models, which were not performing well on this task regardless. Instead, I
-        fine-tuned a GLiNER (Named Entity Recognition) model on the real and synthetic inputs and outputs, and this
-        worked much more effectively at post-processing. It also runs relatively efficiently on my local RTX 4090.</p>
+      <p>Even if you are running zero-shot inference with a proprietary model on a cleaner use case than mine, you will almost certainly need post-processing, perhaps even more so than with traditional OCR methods. I ended up with a two-stage solution, in which I first classify each markdown output into one of three categories: fully valid, partially degenerate (for instance, repetition at the end), or fully degenerate (no valid output whatsoever). I perform this classification using simple regular expressions and thresholds that I calibrated using Claude. All of the fully degenerate results that I spot checked were due to the images themselves (for instance, blank or fully destroyed pages), and I delete these results upon syncing locally. I correct the partially degenerate results through truncation and deduplication. This first stage runs very quickly (the 1 million markdown files that I have generated so far were processed in less than 20 minutes).</p>
 
-      <p>The final lesson that I've learned is perhaps the most important one to anyone working on related projects, and relates to the earlier point about endlessly fine-tuning new model releases. A friend told me when I first started the
-        PhD that he knew of students in CS who would spend their five years tuning parameters trying to eke out
-        marginal improvements in model performance. For OCR with VLMs and related tasks, it is absolutely the case that
-        I could have continued fine-tuning the OCR or post-processing models in perpetuity and never actually begun
-        inference.</p>
+      <p>The second post-processing stage, in which I format these cleaned markdown files into tables for downstream analysis, involved a fair amount of experimentation. I randomly sampled several thousand markdown files and used Gemini 3 Flash with minimal reasoning to return the text in tabular format, according to several columns that I predefined. After testing different chunk sizes, I split the input and output files into chunks of only several lines each (each row being a person and their metadata). I then fine-tuned small Qwen3 models (0.6B, 1.7B, and 4B) on these chunks in order to identify systematic bias in the post-processing. For instance, I expected the outputs for 19th century Estonia to look different from those for 21st century New Zealand. As expected, the older and more diverse documents produced worse results in the conversion from raw output to cleaned tabular format. To address this bias, I generated synthetic input-output pairs that oversampled the poorly performing cases.</p>
 
-      <p>There was a point where I, so desperate at the state of my model performance at the time, designed new
-        model architectures that I hoped might outperform the base models I
-        was trying to fine-tune, but I caught myself and realized how ridiculous it was to devote so much time to trying
-        to improve validation performance by (+) one or two points at best, and (-) many points at likeliest. (If you
-        want to test one of them out, I was mostly constrained by compute: the objective function is such that, given an
-        image crop from PP-DocLayout, learn the text prompt that makes a diffusion model reproduce it). Having 20
-        million pretty good outputs (and 300 million+ observations) will be more useful than having zero perfect ones.
-      </p>
+      <p>However, because more than ten million markdown files will need to be processed locally, I did not expect to use the small Qwen models, which in any case were not performing well on this task. Instead, I fine-tuned a GLiNER (Named Entity Recognition) model on the real and synthetic inputs and outputs. This model performed much more effectively at post-processing, and it also runs relatively efficiently on my local RTX 4090.</p>
+
+      <p>The final lesson that I have learned is perhaps the most important one for anyone working on related projects, and it relates to the earlier point about endlessly fine-tuning new model releases. When I first started the PhD, a friend told me that he knew of students in computer science who would spend their five years tuning parameters in order to eke out marginal improvements in model performance. For OCR with VLMs and related tasks, I could certainly have continued fine-tuning the OCR or post-processing models in perpetuity and never actually begun inference.</p>
+
+      <p>At one point, dissatisfied with the performance of my models at the time, I designed new model architectures that I hoped might outperform the base models that I was trying to fine-tune. However, I caught myself and realized how unreasonable it was to devote so much time to improving validation performance by one or two points at best, when the likelier outcome was a loss of many points. (If you want to test one of these architectures, I was mostly constrained by compute. Given an image crop from PP-DocLayout, the objective is to learn the text prompt that causes a diffusion model to reproduce the crop.) Having 20 million reasonably good outputs (and more than 300 million observations) will be more useful than having zero perfect ones.</p>
     </div>
 
     <div class="comments-section">

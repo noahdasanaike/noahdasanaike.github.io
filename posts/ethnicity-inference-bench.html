@@ -279,19 +279,12 @@
 
     <div class="bench-title">namesbench</div>
     <div class="bench-subtitle">How well can LLMs infer ethnicity from names?</div>
-    <div style="text-align: center; margin-bottom: 0.5em;"><a
-        href="https://arxiv.org/html/2610.19048v1">Paper</a>
-    </div>
     <p class="post-date">March 19, 2026</p>
 
     <div class="post-content">
-      <p>Ethnicity and race inference from names is a common task in social science, typically handled by algorithms such as BISG (Bayesian Improved Surname Geocoding) or dictionary-based classifiers. But how
-        well do large language models perform on this task out of the box? I evaluate LLMs on name-based ethnicity inference across four datasets with ground-truth labels.</p>
+      <p>Inferring ethnicity and race from names is a common task in social science research, and researchers typically rely on algorithms such as BISG (Bayesian Improved Surname Geocoding) or dictionary-based classifiers to do so. How well, however, do large language models (LLMs) perform on this task without any task-specific training? To answer this question, I evaluate LLMs on name-based ethnicity inference across four datasets with ground-truth labels.</p>
 
-      <p>I use 100-person samples from each dataset. Models are given only a person's name and
-        asked to predict a categorical label. All predictions use structured outputs (JSON schema constraints)
-        to ensure valid labels. The metric is macro-averaged accuracy. I compute per-label accuracy within
-        each dataset, then average across labels (correcting for class imbalance), then average across datasets.</p>
+      <p>I use a sample of 100 individuals from each dataset. I provide each model with only the name of an individual and prompt it to predict a categorical label. For all predictions, I use structured outputs (JSON schema constraints) in order to ensure valid labels. The metric is macro-averaged accuracy. I compute the accuracy for each label within each dataset, then average across labels (which corrects for class imbalance), and then average across datasets.</p>
 
       <h3>Datasets</h3>
       <ul>
@@ -1194,7 +1187,7 @@
         </tbody>
       </table>
 
-      <p><em>Cells marked &mdash; indicate runs still in progress. Table will be updated as results complete.</em></p>
+      <p><em>Cells marked &mdash; indicate runs that are still in progress. I will update the table as these runs complete.</em></p>
 
       <h3 class="section-header">Cost vs Accuracy</h3>
       <div style="max-width: 700px; margin: 1em auto;">

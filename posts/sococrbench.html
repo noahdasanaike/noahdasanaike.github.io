@@ -347,26 +347,12 @@
 
     <div class="bench-title">socOCRbench</div>
     <div class="bench-subtitle">An OCR benchmark for social science documents</div>
-    <div style="text-align: center; margin-bottom: 0.5em;"><a
-        href="https://www.dropbox.com/scl/fi/kjstgkkofqjs45jugxpcc/dasanaike_vlms.pdf?rlkey=ewkv46l5ghil61u3l66441k31&st=q5zd7410&dl=0">Paper</a>
-    </div>
     <p class="post-date">February 12, 2026</p>
 
     <div class="post-content">
-      <p>As discussed in a <a href="digitizing-census.html">previous post</a>, existing OCR benchmarks
-        are not especially useful for discriminating between models on the kinds of documents that social scientists
-        actually work with. Most benchmarks, such as OmniDocBench v1.5, overrepresent modern printed text, clean scans, and
-        well-resourced languages. Handwritten census records, historical logbooks, degraded administrative
-        forms, and other &ldquo;messy&rdquo; real-world data are not well represented.</p>
+      <p>As I discussed in a <a href="digitizing-census.html">previous post</a>, existing OCR benchmarks are not especially useful for discriminating between models on the kinds of documents that social scientists actually work with. Most benchmarks, such as OmniDocBench v1.5, overrepresent modern printed text, clean scans, and well-resourced languages. Handwritten census records, historical logbooks, degraded administrative forms, and other messy real-world data are poorly represented in these benchmarks.</p>
 
-      <p>socOCRbench is a small (private) benchmark designed with this gap in mind. It evaluates OCR models on
-        samples across handwriting recognition, table extraction, and printed text recognition. The overall score
-        is the mean of three metrics: NES (Normalized Edit Similarity), chrF (character n-gram F-score) for text,
-        and TEDS (Tree Edit Distance Similarity) for tables. Each ranges from 0 to 1, where 1.0 is perfect.</p>
-
-      <p>You can read more about socOCRbench and the motivation behind it in the corresponding <a
-          href="https://www.dropbox.com/scl/fi/kjstgkkofqjs45jugxpcc/dasanaike_vlms.pdf?rlkey=ewkv46l5ghil61u3l66441k31&e=1&st=q5zd7410&dl=0">working
-          paper</a>.</p>
+      <p>socOCRbench is a small (private) benchmark that I designed with this gap in mind. Using this benchmark, I evaluate OCR models on samples that cover handwriting recognition, table extraction, and printed text recognition. The overall score is the mean of three metrics: NES (Normalized Edit Similarity), chrF (character n-gram F-score) for text, and TEDS (Tree Edit Distance Similarity) for tables. Each metric ranges from 0 to 1, where 1.0 indicates a perfect transcription.</p>
 
       <div class="filter-bar">
         <button class="filter-btn active filter-vlm" data-filter="vlm">VLM</button>
@@ -3925,17 +3911,10 @@
         </table>
       </div>
 
-      <p style="margin-top: 1em; font-size: 0.9em; color: #666;">
-        <strong>API Cost Note:</strong> Pricing shown per million tokens ($/M In = input cost, $/M Out = output cost).
-        "/" indicates free/open-weight models. "?" indicates proprietary pricing (contact vendor). Costs are approximate
-        and may vary by provider or region. Data collected February 2026.
-      </p>
+      <p style="margin-top: 1em; font-size: 0.9em; color: #666;"><strong>API Cost Note:</strong> Prices are shown per million tokens ($/M In is the input cost, and $/M Out is the output cost). A "/" marks free or open-weight models, and a "?" marks proprietary pricing that is available only from the vendor. Costs are approximate and may vary by provider or region. I collected the prices in February 2026 and have since corrected them against the rates listed by each provider (see the changelog).</p>
 
       <h3 style="margin-top: 2em;">Cost vs Performance</h3>
-      <p style="font-size: 0.92em;">Average token cost = (input + output price per 1M tokens) / 2. Log scale on
-        x-axis. Self-hosted models (triangles, off by default) are priced at their measured GPU time: pages per hour
-        from our runs on half of an A100 40GB, at half of Lambda's on-demand A100 rate ($1.99/hr), converted to $/1M
-        output tokens.</p>
+      <p style="font-size: 0.92em;">The average token cost is the mean of the input and output prices per 1M tokens, and the x-axis is on a log scale. I price self-hosted models (shown as triangles, which are hidden by default) at their measured GPU time. Specifically, I convert the pages per hour from my runs on half of an A100 40GB, at half of the on-demand A100 rate from Lambda ($1.99/hr), into a cost per 1M output tokens.</p>
       <label style="display: block; max-width: 800px; margin: 0.4em auto 0; font-size: 0.9em; cursor: pointer;">
         <input type="checkbox" id="show-local-models"> Include self-hosted models (estimated GPU cost)</label>
       <div class="version-tabs" id="chart-version-tabs" style="max-width: 800px; margin: 0.5em auto 0;">
@@ -4409,28 +4388,13 @@
         <summary style="cursor: pointer; font-weight: bold; font-size: 1.1em;">Methodology &amp; Reproduction</summary>
         <div style="margin-top: 1em; font-size: 0.92em; line-height: 1.6;">
 
-          <p>All VLM models receive the same prompts. For handwriting samples:
-            <code>Transcribe all the text in this image exactly as written. Output ONLY the transcribed text, nothing else.</code>
-            For table samples:
-            <code>OCR this document image into a markdown table. Transcribe all text exactly as written. Output ONLY the markdown table, nothing else.</code>
-            Image-only models (dots.ocr, OlmOCR-2) receive no text prompt. dots.ocr-1.5 uses its native
-            <code>prompt_ocr</code> prompt (<code>Extract the text content from this image.</code>).
-            DeepSeek-OCR2 uses its native prompts (<code>Free OCR.</code> for handwriting,
-            <code>Convert the document to markdown.</code> for tables).
-            The metric is Normalized Edit Similarity (NES):
-            <code>1 - edit_distance(pred, gt) / max(len(pred), len(gt))</code>.
-          </p>
+          <p>All VLMs receive the same prompts. For handwriting samples: <code>Transcribe all the text in this image exactly as written. Output ONLY the transcribed text, nothing else.</code> For table samples: <code>OCR this document image into a markdown table. Transcribe all text exactly as written. Output ONLY the markdown table, nothing else.</code> Image-only models (dots.ocr and OlmOCR-2) receive no text prompt. For dots.ocr-1.5, I use the native <code>prompt_ocr</code> prompt of the model (<code>Extract the text content from this image.</code>). For DeepSeek-OCR2, I use the native prompts of the model (<code>Free OCR.</code> for handwriting and <code>Convert the document to markdown.</code> for tables). The metric is Normalized Edit Similarity (NES): <code>1 - edit_distance(pred, gt) / max(len(pred), len(gt))</code>.</p>
 
           <h4>v2 Scoring</h4>
-          <p>The headline <strong>socOCRbench</strong> score is a region macro-average: the mean of per-region
-            dataset means, so that each region counts equally regardless of sample count. Regions: Europe, East Asia,
-            South Asia, Southeast Asia, MENA, East Africa.
-            Period and format breakdowns are shown as supplementary
-            columns. Periods: Pre-modern (&lt;1700), Historical (1700&ndash;1950), Contemporary (post-1950).
-            Formats: Handwritten text, Printed text, Printed tables, Handwritten tables.</p>
+          <p>The headline <strong>socOCRbench</strong> score is a region macro-average, that is, the mean of the per-region dataset means, in which each region counts equally regardless of sample count. Regions: Europe, East Asia, South Asia, Southeast Asia, MENA, East Africa. Period and format breakdowns are shown as supplementary columns. Periods: Pre-modern (&lt;1700), Historical (1700&ndash;1950), Contemporary (post-1950). Formats: Handwritten text, Printed text, Printed tables, Handwritten tables.</p>
 
           <h4>v1 Scoring</h4>
-          <p>A simpler weighted average across HW [A], HW [B], Tables [A], and Tables [B] categories.</p>
+          <p>The v1 score is a simpler weighted average across the HW [A], HW [B], Tables [A], and Tables [B] categories.</p>
 
           <table class="results-table" style="font-size: 0.9em;">
             <thead>
@@ -4815,13 +4779,7 @@
           <p><strong>June 8, 2026:</strong> Corrected Infinity-Parser2 Pro (0.3541 to 0.4592) and Flash
             (0.3040 to 0.3867): reran in <code>doc2json</code> mode instead of <code>doc2md</code>, which
             dropped table structure.</p>
-          <p><strong>May 29, 2026:</strong> Fixed a TEDS bug that scored HTML <code>&lt;table&gt;</code>
-            output near zero; this raised the table scores of dots.ocr 1.5, FireRed-OCR, dots.ocr,
-            GLM-OCR, PaddleOCR-VL-1.6, OCRVerse, PaddleOCR-VL-1.5, OlmOCR-2, LightOnOCR-2,
-            Nemotron-3-Nano-Omni, and Qianfan-OCR. Added Surya OCR 2 (0.4476, quantized GGUF via
-            llama.cpp), PaddleOCR-VL-1.6 (0.3944) via the Baidu AIStudio API, and Infinity-Parser2 Pro
-            (0.3541) and Flash (0.3040) via the infly Gradio Space. Reran Datalab on a new key and added
-            balanced mode: fast 0.5124, balanced 0.5167, accurate 0.5213.</p>
+          <p><strong>May 29, 2026:</strong> Fixed a TEDS bug that scored HTML <code>&lt;table&gt;</code> output near zero. The fix raised the table scores of dots.ocr 1.5, FireRed-OCR, dots.ocr, GLM-OCR, PaddleOCR-VL-1.6, OCRVerse, PaddleOCR-VL-1.5, OlmOCR-2, LightOnOCR-2, Nemotron-3-Nano-Omni, and Qianfan-OCR. Added Surya OCR 2 (0.4476, quantized GGUF via llama.cpp), PaddleOCR-VL-1.6 (0.3944) via the Baidu AIStudio API, and Infinity-Parser2 Pro (0.3541) and Flash (0.3040) via the infly Gradio Space. Reran Datalab on a new key and added balanced mode: fast 0.5124, balanced 0.5167, accurate 0.5213.</p>
           <p><strong>May 23, 2026:</strong> Added GPT-5.5 with auto resolution + medium reasoning
             (0.4609) and high resolution + low reasoning (0.3924). Added Gemini 3.1 Flash Lite at minimal
             (0.6214) and low (0.5819) reasoning, replacing the medium-reasoning entry (0.6067). Corrected
@@ -4841,11 +4799,7 @@
           <p><strong>March 17, 2026:</strong> Added Mistral Small 2603 (0.3140), GPT-5.4 Mini (0.4401)
             and GPT-5.4 Nano (0.2982) with auto resolution and no reasoning, Datalab fast (0.4849) and
             Datalab accurate (0.4908).</p>
-          <p><strong>March 15, 2026:</strong> Added GPT-5 Mini (0.3866 medium, 0.5106 minimal) and
-            GPT-5 Nano (0.0546 medium, 0.3045 minimal). Renamed GPT models to show resolution and
-            reasoning settings. Added Seed 2.0 Pro (0.5831), dots.ocr (0.4651), Grok 4.2 Fast (0.2433),
-            Qwen3.5 9B via OpenRouter (0.4612), Qwen3.5 4B/2B/0.8B via Ollama, and LightOnOCR-2 via
-            Ollama (0.2720). Chart now generated from scores. Corrected GPT prices.</p>
+          <p><strong>March 15, 2026:</strong> Added GPT-5 Mini (0.3866 medium, 0.5106 minimal) and GPT-5 Nano (0.0546 medium, 0.3045 minimal). Renamed GPT models to show resolution and reasoning settings. Added Seed 2.0 Pro (0.5831), dots.ocr (0.4651), Grok 4.2 Fast (0.2433), Qwen3.5 9B via OpenRouter (0.4612), Qwen3.5 4B/2B/0.8B via Ollama, and LightOnOCR-2 via Ollama (0.2720). Generated the chart from the scores. Corrected GPT prices.</p>
           <p><strong>March 12, 2026:</strong> Launched <strong>v3</strong>: 280 full-page images across
             5 regions (W. Europe, E. Europe, E. Asia, S. Asia, MENA) and 3 formats (HW Text, Print Text,
             HW Table). Added Mistral OCR, DeepSeek-OCR, DeepSeek-OCR2, OlmOCR-2, PaddleOCR-VL-0.9B,
@@ -4873,9 +4827,7 @@
           <p><strong>February 24, 2026:</strong> Added Qwen3.5-27B (0.4340), Qwen3.5-35B (0.4296),
             Qwen3.5-Flash (0.4280), Qwen3.5-122B (0.4264), and Qwen-VL-OCR (0.3525) via Alibaba Cloud
             Model Studio.</p>
-          <p><strong>February 19, 2026:</strong> Added Gemini 3.1 Pro, low reasoning (0.5965). Fixed the
-            eval script stripping the whole response, not just the fence markers, when output was wrapped
-            in code fences (e.g. <code>```markdown ... ```</code>).</p>
+          <p><strong>February 19, 2026:</strong> Added Gemini 3.1 Pro, low reasoning (0.5965). Fixed the eval script, which stripped the whole response instead of only the fence markers when output was wrapped in code fences (for instance, <code>```markdown ... ```</code>).</p>
           <p><strong>February 16, 2026:</strong> Added Qwen3.5-397B with thinking disabled (0.4484) and
             enabled (0.4598).</p>
           <p><strong>February 15, 2026:</strong> Added API cost columns. Added Gemini 2.5 Flash, Gemini 2.0
