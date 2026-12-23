@@ -10,10 +10,25 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
   <style>
     body {
-      max-width: 1000px;
-      margin: auto;
-      padding: 1em;
+      margin: 0;
+      padding: 2em 1em;
       color: #222;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      column-gap: 3em;
+      align-items: center;
+    }
+
+    .page-rule {
+      grid-column: 1 / -1;
+      border: 0;
+      border-top: 1px solid #000;
+      margin: 2em 0 0 0;
     }
 
     a {
@@ -35,14 +50,13 @@
       content: ")";
     }
 
-    .left-panel {
-      float: left;
-      width: 200px;
-      padding-right: 2em;
+    .left-panel p:last-child,
+    .right-panel p:last-child {
+      margin-bottom: 0;
     }
 
-    .right-panel {
-      margin-left: 250px;
+    .right-panel p:first-child {
+      margin-top: 0;
     }
 
     .left-panel img {
@@ -78,6 +92,7 @@
 </head>
 
 <body>
+  <div class="page">
   <div class="left-panel">
     <img src="pics/noahb.png" alt="Noah Dasanaike" width="150">
     <h1>Noah Dasanaike</h1>
@@ -100,8 +115,9 @@
     <p>I am the creator of the <a href="https://sage-elections.com/">Small-Area Global Elections (SAGE)</a> dataset,
       comprising geocoded, small-area (usually polling-station level) election results for 131 countries.</p>
 
-    <p>You can access EnsembleLink, my state-of-the-art method for zero-shot record linkage, <a
-        href="https://github.com/noahdasanaike/ensemblelink">here</a>.</p>
+  </div>
+  <hr class="page-rule">
+  </div>
 </body>
 
 </html>
