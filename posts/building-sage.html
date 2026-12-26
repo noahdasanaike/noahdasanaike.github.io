@@ -8,15 +8,13 @@
   <meta name="description"
     content="Every country in the SAGE election dataset, with the build history inferred from 374,766 file timestamps." />
   <style>
-    body {
-    }
+    body {}
 
     body {
       max-width: 1040px;
       margin: auto;
       padding: 1em;
       color: #333;
-      line-height: 1.5;
     }
 
     a {
@@ -211,6 +209,11 @@
       color: #555;
     }
 
+    .ai-disclosure {
+      font-size: 0.9em;
+      color: #333;
+    }
+
     .note h2 {
       font-size: 1.1em;
       color: #750014;
@@ -223,9 +226,17 @@
   <div class="back-link"><a href="../index.html">&larr; Back to homepage</a></div>
 
   <h1>Building SAGE</h1>
-  <p class="post-date">A country-by-country build log</p>
+  <p class="post-date">Country-by-country build log</p>
+  <p class="ai-disclosure">AI disclosure: this content was prepared with the assistance of an AI language model.</p>
 
-  <p>The <a href="https://sage-elections.com/">Small-Area Global Elections dataset</a> covers 134 countries at the smallest unit that each electoral authority publishes, which for most countries is a polling station of a few hundred voters. Building the dataset was almost entirely a manual process that spanned several years. Using the timestamps of the files in the dataset tree, I am able to roughly recover the timeline of the build process for each country.</p>
+  <p>The <a href="https://sage-elections.com/">Small-Area Global Elections (SAGE) dataset</a> covers (at least) 134
+    countries at
+    the
+    smallest unit published by each electoral authority, which for most countries is a polling station of a few
+    hundred voters. Building the dataset was almost entirely a manual process that spanned several years. Using the
+    timestamps of the files in the dataset tree, I am able to recover the approximate timeline of the build process for
+    each
+    country.</p>
 
   <div class="controls">
     <label for="sort">Order by</label>
@@ -256,7 +267,10 @@
   <div id="country-detail"></div>
 
   <div class="note">
-    <p>I constructed this timeline from the dataset tree as of <span id="asof"></span>. The dataset itself is available on <a href="https://sage-elections.com/">the project page</a> and on <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/YGJR1L">Harvard Dataverse</a>.</p>
+    <p>I constructed this timeline from the dataset tree as of <span id="asof"></span>. The dataset itself is available
+      on <a href="https://sage-elections.com/">the project page</a> and on <a
+        href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/YGJR1L">Harvard Dataverse</a>.
+    </p>
   </div>
 
   <script type="application/json"
