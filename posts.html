@@ -6,10 +6,25 @@
   <title>Posts - Noah Dasanaike</title>
   <style>
     body {
-      max-width: 1000px;
-      margin: auto;
-      padding: 1em;
+      margin: 0;
+      padding: 2em 1em;
       color: #222;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      column-gap: 3em;
+      align-items: center;
+    }
+
+    .page-rule {
+      grid-column: 1 / -1;
+      border: 0;
+      border-top: 1px solid #000;
+      margin: 2em 0 0 0;
     }
 
     a {
@@ -31,14 +46,13 @@
       content: ")";
     }
 
-    .left-panel {
-      float: left;
-      width: 200px;
-      padding-right: 2em;
+    .left-panel p:last-child,
+    .right-panel p:last-child {
+      margin-bottom: 0;
     }
 
-    .right-panel {
-      margin-left: 250px;
+    .right-panel h2:first-child {
+      margin-top: 0;
     }
 
     .left-panel img {
@@ -78,36 +92,42 @@
 
     .post-list li {
       margin-bottom: 0.4em;
+      padding-left: 5.5em;
+      text-indent: -5.5em;
     }
 
     .post-date {
       display: inline-block;
-      width: 7em;
+      width: 5.5em;
+      text-indent: 0;
       color: #777;
     }
   </style>
 </head>
 
 <body>
+  <div class="page">
   <div class="left-panel">
     <img src="pics/noahb.png" alt="Noah Dasanaike" width="150">
     <h1>Noah Dasanaike</h1>
     <p>PhD Candidate<br>Department of Government<br>Harvard University<br>noahdasanaike@g.harvard.edu</p>
-    <p><a href="cv/dasanaike_cv.pdf">CV</a> &middot; <a href="posts.html">Posts</a><br>
+    <p><a href="cv/dasanaike_cv.pdf">CV</a> &middot; <a href="research.html">Research</a> &middot; <a href="posts.html">Posts</a><br>
       <a href="https://scholar.google.com/citations?user=bIGkEfwAAAAJ">Scholar</a> &middot;
       <a href="https://github.com/noahdasanaike">GitHub</a> &middot;
       <a href="https://x.com/dasanaike">X</a></p>
   </div>
   <div class="right-panel">
-    <p><a href="index.html">&larr; Home</a></p>
     <h2>Posts</h2>
     <ul class="post-list">
-      <li><span class="post-date">Aug 2026</span><a href="posts/building-sage.html">Building SAGE: A Country-by-Country Build Log</a></li>
-      <li><span class="post-date">May 2026</span><a href="posts/digitizing-nazi-cards.html">How I Digitized 3.4 Million Nazi Party Membership Cards</a></li>
-      <li><span class="post-date">Mar 2026</span><a href="posts/ethnicity-inference-bench.html">namesbench: LLMs and Name-Based Ethnicity Inference</a></li>
-      <li><span class="post-date">Feb 2026</span><a href="posts/sococrbench.html">socOCRbench: An OCR Benchmark for Social Science Documents</a></li>
-      <li><span class="post-date">Feb 2026</span><a href="posts/digitizing-census.html">What I've Learned From Digitizing 20 Million Historical Documents</a></li>
+      <li><span class="post-date">Aug 2026</span>Building SAGE: A Country-by-Country Build Log [<a href="posts/building-sage.html">post</a>]</li>
+      <li><span class="post-date">May 2026</span>How I Digitized 3.4 Million Nazi Party Membership Cards [<a href="posts/digitizing-nazi-cards.html">post</a>]</li>
+      <li><span class="post-date">Mar 2026</span>namesbench: LLMs and Name-Based Ethnicity Inference [<a href="posts/ethnicity-inference-bench.html">post</a>]</li>
+      <li><span class="post-date">Feb 2026</span>socOCRbench: An OCR Benchmark for Social Science Documents [<a href="posts/sococrbench.html">post</a>]</li>
+      <li><span class="post-date">Feb 2026</span>What I've Learned From Digitizing 20 Million Historical Documents [<a href="posts/digitizing-census.html">post</a>]</li>
     </ul>
+    <p><a href="index.html">back</a></p>
+  </div>
+  <hr class="page-rule">
   </div>
 </body>
 
